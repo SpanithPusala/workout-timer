@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pelvic Health">
+  <meta name="theme-color" content="#111111">
+  <title>Pelvic Health</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Tab content ── -->
+  <main id="main">
+
+    <!-- TRAIN TAB -->
+    <div id="tab-train" class="tab-page active">
+
+      <!-- Config View -->
+      <div id="config-view" class="view active">
+        <h1>Pelvic Health</h1>
+
+        <div class="section-label">Program level</div>
+        <div id="program-list"></div><!-- populated by JS -->
+
+        <div id="custom-settings" class="hidden">
+          <div class="settings">
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>Hold duration</span>
+                <span class="setting-val" id="hold-val">5s</span>
+              </div>
+              <input type="range" id="hold" min="3" max="10" step="1" value="5">
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>Slow reps</span>
+                <span class="setting-val" id="slow-reps-val">10</span>
+              </div>
+              <input type="range" id="slow-reps" min="5" max="15" step="1" value="10">
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>Fast reps</span>
+                <span class="setting-val" id="fast-reps-val">10</span>
+              </div>
+              <input type="range" id="fast-reps" min="5" max="15" step="1" value="10">
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Position</div>
+        <div id="position-picker">
+          <button class="pos-btn active" data-pos="lying">🛏️ Lying</button>
+          <button class="pos-btn" data-pos="sitting">🪑 Sitting</button>
+          <button class="pos-btn" data-pos="standing">🧍 Standing</button>
+        </div>
+
+        <div class="tip-box">
+          💡 Lift &amp; squeeze inward. Breathe normally. Fully relax between reps. Don't tighten glutes or thighs.
+        </div>
+
+        <button id="start-btn" class="btn-primary">Start Session</button>
+
+        <div id="today-status">
+          <span class="today-dots" id="today-dots"></span>
+          <span id="today-text">0 / 3 sessions today</span>
+        </div>
+      </div>
+
+      <!-- Timer View -->
+      <div id="timer-view" class="view">
+        <div id="block-label">SLOW HOLDS</div>
+        <div id="phase-label">SQUEEZE</div>
+        <div id="countdown">5</div>
+        <div id="progress-label">Slow · Rep 1 of 10</div>
+        <div class="progress-bar-wrap">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="form-reminder"></div>
+        <div class="controls">
+          <button id="pause-btn" class="btn-secondary">Pause</button>
+          <button id="stop-btn" class="btn-danger">Stop</button>
+        </div>
+      </div>
+
+      <!-- Rating View -->
+      <div id="rating-view" class="view">
+        <div class="done-icon">🎯</div>
+        <h2>Session complete!</h2>
+        <p class="rating-prompt">How did it feel?</p>
+        <div class="rating-buttons">
+          <button class="rating-btn" data-rating="1">😣<span>Hard</span></button>
+          <button class="rating-btn" data-rating="2">😐<span>OK</span></button>
+          <button class="rating-btn" data-rating="3">🙂<span>Good</span></button>
+          <button class="rating-btn" data-rating="4">💪<span>Strong</span></button>
+        </div>
+      </div>
+
+    </div><!-- /tab-train -->
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" class="tab-page">
+      <h1>Progress</h1>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-streak">0</div>
+          <div class="stat-lbl">Day streak 🔥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-today">0/3</div>
+          <div class="stat-lbl">Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-total">0</div>
+          <div class="stat-lbl">All sessions</div>
+        </div>
+      </div>
+
+      <div class="section-label">Last 7 days <span id="week-pct"></span></div>
+      <canvas id="week-chart" height="90"></canvas>
+
+      <div class="section-label">Recent sessions</div>
+      <div id="session-list"><p class="empty-msg">No sessions yet. Start training!</p></div>
+
+      <div class="history-actions">
+        <button id="export-btn" class="btn-secondary">📤 Export CSV</button>
+        <button id="clear-btn" class="btn-danger-sm">Clear all data</button>
+      </div>
+    </div><!-- /tab-history -->
+
+  </main>
+
+  <!-- ── Tab bar ── -->
+  <nav id="tab-bar">
+    <button class="tab active" data-tab="train">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Train
+    </button>
+    <button class="tab" data-tab="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Progress
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

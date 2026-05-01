@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<p>Open this file in a browser. Two icon PNGs will download automatically.</p>
+<canvas id="c"></canvas>
+<script>
+function makeIcon(size) {
+  const canvas = document.getElementById('c');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(0, 0, size, size);
+
+  // Orange circle
+  const cx = size / 2, cy = size / 2, r = size * 0.38;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#ff6b35';
+  ctx.fill();
+
+  // Play triangle
+  const ts = size * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(cx - ts * 0.55, cy - ts);
+  ctx.lineTo(cx - ts * 0.55, cy + ts);
+  ctx.lineTo(cx + ts * 0.9,  cy);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `icon-${size}.png`;
+    a.click();
+  });
+}
+
+makeIcon(192);
+setTimeout(() => makeIcon(512), 400);
+</script>
+</body>
+</html>
